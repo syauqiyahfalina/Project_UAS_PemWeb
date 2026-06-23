@@ -14,6 +14,7 @@ class Fotografer extends Model
     protected $fillable = [
         'nama_fotografer',
         'spesialisasi',
-        'status_ketersediaan'
+        'status_ketersediaan',
+        'foto',
     ];
 }

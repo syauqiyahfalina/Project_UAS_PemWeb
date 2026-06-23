@@ -7,7 +7,7 @@
         <div class="text-center">
             <i class="fa-solid fa-camera-retro text-5xl text-cream-500 mb-4"></i>
             <h2 class="text-3xl font-black tracking-widest bg-gradient-to-r from-cream-700 to-cream-500 bg-clip-text text-transparent">
-                SNAPPRO STUDIO
+                LUMIÈRE STUDIO
             </h2>
             <p class="mt-2 text-cream-600">
                 Login untuk melanjutkan

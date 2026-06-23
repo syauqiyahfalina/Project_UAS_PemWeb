@@ -1,4 +1,4 @@
-<a href="https://wa.me/6285716174881?text=Halo%20SnapPro%20Studio"
+<a href="https://wa.me/6285716174881?text=Halo%20Lumière%20Studio"
    target="_blank"
    class="fixed bottom-6 right-6 z-50 bg-emerald-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-xl">
 

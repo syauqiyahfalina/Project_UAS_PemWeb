@@ -11,15 +11,22 @@
         </div>
 
         <div class="hidden md:flex items-center space-x-8 font-medium text-sm tracking-wide">
-            <a href="{{ route('home') }}" class="text-cream-300 hover:text-white transition-colors duration-300">
-                Beranda
-            </a>
-            <a href="{{ route('paket') }}" class="text-cream-300 hover:text-white transition-colors duration-300">
-                Paket Foto
-            </a>
-            <a href="{{ route('fotografer') }}" class="text-cream-300 hover:text-white transition-colors duration-300">
-                Fotografer
-            </a>
+
+    <a href="{{ route('home') }}" class="text-cream-300 hover:text-white transition-colors duration-300">
+        Beranda
+    </a>
+
+    <a href="{{ route('tentang') }}" class="text-cream-300 hover:text-white transition-colors duration-300">
+        Tentang Aplikasi
+    </a>
+
+    <a href="{{ route('paket') }}" class="text-cream-300 hover:text-white transition-colors duration-300">
+        Paket Foto
+    </a>
+
+    <a href="{{ route('fotografer') }}" class="text-cream-300 hover:text-white transition-colors duration-300">
+        Fotografer
+    </a>
 
             @if(Auth::check())
                 <form action="{{ route('logout') }}" method="POST" class="inline">

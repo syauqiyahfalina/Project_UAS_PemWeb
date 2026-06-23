@@ -15,6 +15,7 @@ class PaketFoto extends Model
         'nama_paket',
         'deskripsi',
         'harga',
-        'durasi_menit'
+        'durasi_menit',
+        'foto',
     ];
 }

@@ -5,8 +5,9 @@ namespace App\Filament\Resources\Fotografers\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ImageColumn;
 
 class FotografersTable
 {
@@ -14,6 +15,12 @@ class FotografersTable
     {
         return $table
             ->columns([
+                ImageColumn::make('foto')
+                    ->label('Foto')
+                    ->disk('public')
+                    ->visibility('public')
+                    ->circular(),
+
                 TextColumn::make('nama_fotografer')
                     ->label('Nama Fotografer')
                     ->searchable(),

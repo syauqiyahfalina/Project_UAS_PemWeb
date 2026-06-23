@@ -2,6 +2,10 @@
 
 @section('content')
 
-    @include('partials.hero')
+@include('partials.hero')
+
+@include('partials.paket')
+
+@include('partials.fotografer')
 
 @endsection

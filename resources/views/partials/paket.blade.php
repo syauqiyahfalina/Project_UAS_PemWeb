@@ -2,8 +2,9 @@
 
     <div class="text-center mb-16">
         <h3 class="text-4xl font-black text-cream-800">
-            Pilihan Paket Foto
+            Pilihan Paket Foto ── .✦
         </h3>
+
         <p class="text-cream-600 mt-3">
             Pilih paket sesuai kebutuhan Anda
         </p>
@@ -12,25 +13,61 @@
     <div class="grid md:grid-cols-3 gap-8">
 
         @forelse($daftarpaket as $paket)
-        <div class="bg-cream-100 rounded-3xl p-8 border border-cream-200 hover:shadow-lg transition">
 
-            <h4 class="text-xl font-bold text-cream-800">
-                {{ $paket->nama_paket }}
-            </h4>
+        <div class="bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-lg hover:shadow-2xl transition duration-300">
 
-            <p class="text-cream-600 mt-3">
-                {{ $paket->deskripsi }}
-            </p>
+            {{-- FOTO PAKET --}}
+            @if($paket->foto)
 
-            <div class="mt-5 text-cream-600 text-2xl font-black">
-                Rp {{ number_format($paket->harga,0,',','.') }}
+                <img src="{{ asset('storage/' . $paket->foto) }}"
+                     alt="{{ $paket->nama_paket }}"
+                     class="w-full h-64 object-cover">
+
+            @else
+
+                <div class="w-full h-64 bg-cream-100 flex justify-center items-center">
+                    <i class="fa-solid fa-camera text-5xl text-cream-500"></i>
+                </div>
+
+            @endif
+
+            <div class="p-6">
+
+                <h4 class="text-2xl font-bold text-cream-800">
+                    {{ $paket->nama_paket }}
+                </h4>
+
+                <p class="text-cream-600 mt-3">
+                    {{ $paket->deskripsi }}
+                </p>
+
+                <div class="flex justify-between items-center mt-5">
+
+                    <span class="text-2xl font-black text-[#b59a7c]">
+                        Rp {{ number_format($paket->harga, 0, ',', '.') }}
+                    </span>
+
+                    <span class="bg-cream-100 px-3 py-2 rounded-full text-sm">
+                        {{ $paket->durasi_menit }} Menit
+                    </span>
+
+                </div>
+
+                <a href="{{ route('booking.create') }}"
+                   class="block text-center mt-6 bg-[#b59a7c] hover:bg-[#9d8264] text-white py-3 rounded-xl font-semibold">
+                    Booking Sekarang
+                </a>
+
             </div>
 
         </div>
+
         @empty
-        <p class="text-cream-600">
-            Belum ada paket.
-        </p>
+
+        <div class="col-span-3 text-center">
+            Belum ada paket foto.
+        </div>
+
         @endforelse
 
     </div>
