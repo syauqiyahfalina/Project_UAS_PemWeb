@@ -4,8 +4,4 @@
 
 @include('partials.hero')
 
-@include('partials.paket')
-
-@include('partials.fotografer')
-
 @endsection

@@ -11,5 +11,16 @@ class Pelanggan extends Model
 
     protected $table = 'pelanggans';
 
-    protected $fillable = [ 'nama_pelanggan', 'email', 'alamat'];
+    protected $fillable = [
+        'user_id',
+        'nama_pelanggan',
+        'email',
+        'nomor_telepon',
+        'alamat',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

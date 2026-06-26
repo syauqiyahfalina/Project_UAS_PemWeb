@@ -65,7 +65,7 @@
         <div class="text-center text-sm text-cream-600">
             <p>Belum punya akun? <a href="{{ route('register') }}">Daftar akun baru</a>
 
-<a href="#">Daftar akun baru</a></p>
+
         </div>
     </div>
 </div>

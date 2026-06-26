@@ -34,12 +34,13 @@ class RegisterController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        // Hapus baris user_id karena kolomnya tidak ada di database Anda
-Pelanggan::create([
-    'nama_pelanggan' => $validated['name'],
-    'email' => $validated['email'],
-    'alamat' => '-',
-]);
+        // Hubungkan pelanggan dengan user_id yang baru dibuat
+        Pelanggan::create([
+            'user_id' => $user->id,
+            'nama_pelanggan' => $validated['name'],
+            'email' => $validated['email'],
+            'alamat' => '-',
+        ]);
 
         // 3. Login otomatis
         Auth::login($user);

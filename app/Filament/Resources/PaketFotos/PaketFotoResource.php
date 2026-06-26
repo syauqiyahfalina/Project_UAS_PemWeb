@@ -22,7 +22,7 @@ class PaketFotoResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'nama_paket';
 
-    // 🔒 FITUR MULTI-ROLE: Membatasi hak akses menu Paket Foto
+    // FITUR MULTI-ROLE: Membatasi hak akses menu Paket Foto
     public static function canViewAny(): bool
     {
         return auth()->user()?->role === 'admin';

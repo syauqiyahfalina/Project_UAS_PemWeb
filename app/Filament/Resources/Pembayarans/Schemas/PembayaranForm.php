@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Pembayarans\Schemas;
 use Filament\Schemas\Schema;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\FileUpload;
 use App\Models\Pemesanan; // Import model Pemesanan
 
 class PembayaranForm
@@ -35,10 +36,20 @@ class PembayaranForm
 
                 Select::make('status_pembayaran')
                     ->options([
-                        'DP' => 'DP',
+                        'Menunggu Verifikasi' => 'Menunggu Verifikasi',
                         'Lunas' => 'Lunas',
+                        'Ditolak' => 'Ditolak',
+                        'DP' => 'DP',
                     ])
                     ->required(),
+
+                FileUpload::make('bukti_transfer')
+                    ->label('Bukti Transfer')
+                    ->image()
+                    ->disk('public')
+                    ->directory('pembayaran')
+                    ->visibility('public')
+                    ->columnSpanFull(),
             ]);
     }
 }

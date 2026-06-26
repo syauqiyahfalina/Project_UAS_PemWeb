@@ -60,6 +60,8 @@
 
                        placeholder="Masukkan nama Anda"
 
+                       value="{{ auth()->user()->pelanggan?->nama_pelanggan ?? auth()->user()->name }}"
+
                        required
 
                        class="w-full bg-white border border-cream-300 rounded-xl px-4 py-3 text-cream-700 placeholder-cream-400 focus:ring-2 focus:ring-cream-400 outline-none">
@@ -85,6 +87,8 @@
                        name="no_hp"
 
                        placeholder="08xxxxxxxxxx"
+
+                       value="{{ auth()->user()->pelanggan?->nomor_telepon ?? '' }}"
 
                        required
 
@@ -223,6 +227,8 @@
                     <input type="date"
 
                            name="tanggal_booking"
+
+                           min="{{ date('Y-m-d') }}"
 
                            required
 

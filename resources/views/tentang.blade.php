@@ -148,20 +148,6 @@
 
             <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
 
-                <div class="text-5xl mb-4">🖼</div>
-
-                <h3 class="font-bold text-xl mb-3">
-                    Galeri
-                </h3>
-
-                <p>
-                    Menampilkan hasil foto terbaik dari Lumière Studio.
-                </p>
-
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
-
                 <div class="text-5xl mb-4">⚙</div>
 
                 <h3 class="font-bold text-xl mb-3">

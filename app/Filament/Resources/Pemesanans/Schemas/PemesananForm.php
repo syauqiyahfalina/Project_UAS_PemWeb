@@ -7,6 +7,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TimePicker;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
 
 // Import semua model biar bisa ditarik datanya langsung
 use App\Models\Pelanggan;
@@ -22,7 +23,7 @@ class PemesananForm
                 // 1. Dropdown Pelanggan
                 Select::make('user_id') 
                     ->label('Pelanggan')
-                    ->options(Pelanggan::pluck('nama_pelanggan', 'id'))
+                    ->options(Pelanggan::whereNotNull('user_id')->pluck('nama_pelanggan', 'user_id'))
                     ->required()
                     ->searchable()
                     ->preload(),
@@ -45,7 +46,9 @@ class PemesananForm
 
                 // 4. Input Tanggal Booking
                 DatePicker::make('tanggal_booking')
-                    ->required(),
+                    ->required()
+                    ->minDate(now()->subYears(5))
+                    ->maxDate(now()->addYears(5)),
 
                 // 5. Input Jam Booking
                 TimePicker::make('jam_booking')
@@ -69,11 +72,17 @@ class PemesananForm
                 Select::make('status_pemesanan')
                     ->options([
                         'Pending' => 'Pending',
+                        'Menunggu Verifikasi' => 'Menunggu Verifikasi',
                         'Dikonfirmasi' => 'Dikonfirmasi',
                         'Selesai' => 'Selesai',
                         'Dibatalkan' => 'Dibatalkan',
                     ])
                     ->default('Pending'),
+
+                // 9. Catatan Booking
+                Textarea::make('catatan')
+                    ->label('Catatan Tambahan')
+                    ->columnSpanFull(),
             ]);
     }
 }

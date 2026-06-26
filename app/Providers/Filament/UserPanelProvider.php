@@ -26,7 +26,6 @@ class UserPanelProvider extends PanelProvider
         return $panel
             ->id('user')
             ->path('user')
-            ->login() // 🔒 Biarkan gerbang login tetap aktif
             ->colors([
                 'primary' => Color::Amber,
             ])

@@ -21,13 +21,19 @@ class Pemesanan extends Model
         'jam_booking',
         'total_biaya',
         'status_pemesanan',
+        'catatan',
     ];
 
 
     // 1. Relasi ke tabel Pelanggans (karena di form kamu pakai kolom 'user_id')
     public function pelanggan()
     {
-        return $this->belongsTo(Pelanggan::class, 'user_id');
+        return $this->belongsTo(Pelanggan::class, 'user_id', 'user_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     // 2. Relasi ke tabel PaketFotos
@@ -41,4 +47,9 @@ class Pemesanan extends Model
     {
         return $this->belongsTo(Fotografer::class, 'fotografer_id');
     }
+
+    public function pembayaran()
+{
+    return $this->hasOne(Pembayaran::class,'pemesanan_id');
+}
 }

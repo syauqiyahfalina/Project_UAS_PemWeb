@@ -22,7 +22,15 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended('/')->with('success', 'Berhasil login!');
+            
+            $user = Auth::user();
+            if ($user->role === 'admin') {
+                return redirect()->intended('/admin')->with('success', 'Berhasil login sebagai Admin!');
+            } elseif ($user->role === 'kasir') {
+                return redirect()->intended('/kasir')->with('success', 'Berhasil login sebagai Kasir!');
+            } else {
+                return redirect()->intended('/')->with('success', 'Berhasil login!');
+            }
         }
 
         return back()->withErrors([

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str; // ⬅️ Wajib di-import untuk membuat string acak
 
 class Pembayaran extends Model
 {
@@ -13,17 +12,22 @@ class Pembayaran extends Model
     protected $table = 'pembayarans';
 
     protected $fillable = [
-        'id_pembayaran',
-        'pemesanan_id', 
-        'jumlah_bayar',
-        'metode_pembayaran',
-        'status_pembayaran',
-    ];
+    'id_pembayaran',
+    'pemesanan_id',
+    'jumlah_bayar',
+    'metode_pembayaran',
+    'bukti_transfer',
+    'status_pembayaran',
+];
 
-    protected static function booted()
-    {
-        static::creating(function ($pembayaran) {
-            $pembayaran->id_pembayaran = 'PAY-' . Str::lower(Str::random(8));
-        });
-    }
+    /*
+    |--------------------------------------------------------------------------
+    | RELATION
+    |--------------------------------------------------------------------------
+    */
+
+    public function pemesanan()
+{
+    return $this->belongsTo(Pemesanan::class, 'pemesanan_id');
+}
 }
